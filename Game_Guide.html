@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《偽神之壁》目前可遊玩之 Phase 0+ 戰鬥原型指南。">
+  <title>偽神之壁｜遊戲指南</title>
+  <style>
+    :root {
+      --ink: #efe6d0;
+      --muted: #afa38a;
+      --paper: #15120f;
+      --surface: #211c16;
+      --line: #554637;
+      --gold: #d8ad59;
+      --blood: #a93832;
+      --rift: #8560b3;
+      --safe: #6eae82;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: radial-gradient(circle at 80% 0%, #39251f 0, transparent 34rem), var(--paper);
+      font-family: "Noto Serif TC", "Microsoft JhengHei", serif;
+      line-height: 1.7;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 2rem)); margin: auto; }
+    header { border-bottom: 1px solid var(--line); padding: 5.5rem 0 2.5rem; }
+    .eyebrow { color: var(--gold); font: 700 .8rem/1.2 system-ui, sans-serif; letter-spacing: .18em; }
+    h1 { font-size: clamp(2.8rem, 8vw, 5.7rem); line-height: .95; margin: .6rem 0 1rem; letter-spacing: .05em; }
+    h1 span { color: var(--blood); }
+    h2 { font-size: clamp(1.65rem, 3vw, 2.4rem); margin: 0 0 1rem; letter-spacing: .05em; }
+    h3 { margin: 0 0 .35rem; font-size: 1.12rem; }
+    .lead { color: var(--muted); max-width: 50rem; font-size: 1.08rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; color: var(--muted); font: .85rem system-ui, sans-serif; }
+    nav { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid var(--line); background: rgb(21 18 15 / .93); backdrop-filter: blur(12px); }
+    nav .wrap { display: flex; gap: 1.1rem; overflow-x: auto; padding: .78rem 0; white-space: nowrap; }
+    nav a { color: var(--muted); text-decoration: none; font: 700 .82rem system-ui, sans-serif; }
+    nav a:hover { color: var(--gold); }
+    main { padding: 3.5rem 0 4.5rem; }
+    section { margin: 0 0 4.5rem; scroll-margin-top: 4rem; }
+    .note, .card, .update { border: 1px solid var(--line); background: linear-gradient(135deg, rgb(255 255 255 / .04), transparent); }
+    .note { border-left: 4px solid var(--gold); padding: 1rem 1.2rem; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .card { padding: 1.15rem; min-height: 100%; }
+    .key { display: inline-block; min-width: 2.3rem; margin-right: .45rem; padding: .12rem .42rem; color: #fff9e9; border: 1px solid #8f7955; border-radius: .2rem; background: #30281e; box-shadow: inset 0 -2px #19140f; text-align: center; font: 700 .8rem ui-monospace, monospace; }
+    .tag { display: inline-block; margin: 0 .35rem .35rem 0; padding: .18rem .55rem; border-radius: 2rem; font: 700 .72rem system-ui, sans-serif; }
+    .implemented { color: #c3f0d1; background: #1d4a31; }
+    .testing { color: #f9df9f; background: #62471f; }
+    .planned { color: #dfcff4; background: #48315f; }
+    .danger { color: #ffd2ca; background: #622a27; }
+    table { width: 100%; border-collapse: collapse; background: rgb(0 0 0 / .13); }
+    th, td { padding: .85rem .75rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: var(--gold); font-size: .85rem; letter-spacing: .06em; }
+    .timeline { border-left: 1px solid var(--line); margin-left: .55rem; padding-left: 1.5rem; }
+    .update { position: relative; padding: 1rem 1.2rem; margin-bottom: .8rem; }
+    .update::before { content: ""; position: absolute; width: .7rem; height: .7rem; left: -1.9rem; top: 1.45rem; border: 2px solid var(--gold); border-radius: 50%; background: var(--paper); }
+    code { color: #f1d697; font-family: ui-monospace, monospace; }
+    footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--muted); font-size: .86rem; }
+    @media (max-width: 620px) { header { padding-top: 3.5rem; } th, td { padding: .65rem .45rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="eyebrow">WALL OF FALSE GODS · PHASE 0+ PROTOTYPE</div>
+      <h1>偽神之<span>壁</span></h1>
+      <p class="lead">這是目前白盒戰鬥原型的玩家指南。所有標記為「已實裝」的項目均以專案現有程式與資料為準；未來內容會在驗收後才移入此頁。</p>
+      <div class="meta"><span>指南版本：0.1.0</span><span>更新日期：2026-11-29</span><span>狀態：PIE 實機驗收前</span></div>
+    </div>
+  </header>
+  <nav><div class="wrap"><a href="#start">開始測試</a><a href="#controls">操作</a><a href="#combat">戰鬥</a><a href="#weapons">兵器</a><a href="#enemies">敵人</a><a href="#updates">更新紀錄</a></div></nav>
+  <main class="wrap">
+    <section id="start">
+      <h2>開始測試</h2>
+      <div class="note"><strong>目前版本是開發中白盒原型。</strong>請以 <code>L_Gym_Combat</code> 作為測試關卡。從 Windows 檔案總管雙擊 <code>WallOfFalseGods.uproject</code> 開啟 Unreal Editor，載入該地圖後按 Play（PIE）。</div>
+      <div class="grid" style="margin-top:1rem">
+        <article class="card"><span class="tag implemented">已實裝</span><h3>戰鬥閉環</h3><p>攻擊、格擋、彈反、處決、閃避、血瓶、死亡掉魂與界碑回收均已接入原型。</p></article>
+        <article class="card"><span class="tag implemented">已實裝</span><h3>白盒視覺</h3><p>角色與敵人以暫代人形偶呈現；武器與盾牌會依裝備及戰鬥狀態切換造型。</p></article>
+        <article class="card"><span class="tag testing">待驗收</span><h3>PIE 實測</h3><p>目前待驗收操作手感、AI 姿態、中文顯示與全套快捷鍵。數值與表現仍可能調整。</p></article>
+      </div>
+    </section>
+
+    <section id="controls">
+      <h2>鍵鼠操作</h2>
+      <table><thead><tr><th>操作</th><th>按鍵</th><th>用途</th></tr></thead><tbody>
+        <tr><td>移動／視角</td><td><span class="key">WASD</span>／滑鼠</td><td>移動角色與控制鏡頭。</td></tr>
+        <tr><td>輕擊</td><td><span class="key">LMB</span></td><td>施放輕攻擊；敵人架勢崩潰且靠近正面時，會優先觸發處決。</td></tr>
+        <tr><td>重擊／格擋反擊</td><td><span class="key">Q</span></td><td>施放重攻擊；成功格擋後的短暫窗口內可作格擋反擊。</td></tr>
+        <tr><td>格擋</td><td><span class="key">RMB</span></td><td>持續舉盾減傷；精力耗盡會破防。</td></tr>
+        <tr><td>完美彈反</td><td><span class="key">F</span></td><td>以 9 幀有效窗彈開敵方攻擊；成功會增加因子並大幅削弱敵人架勢。</td></tr>
+        <tr><td>處決</td><td><span class="key">C</span></td><td>對架勢崩潰目標施放處決。</td></tr>
+        <tr><td>因子解放</td><td><span class="key">V</span></td><td>因子滿值時啟動短暫爆發；提升傷害與精力回復，但無法普通格擋且承傷提高。</td></tr>
+        <tr><td>餘燼血瓶</td><td><span class="key">R</span></td><td>消耗一次血瓶回復生命；使用中移動受限。</td></tr>
+        <tr><td>互動</td><td><span class="key">E</span></td><td>使用裂縫界碑或拾取殘響血核。</td></tr>
+        <tr><td>界碑選單</td><td><span class="key">U</span></td><td>開關原型界碑選單。</td></tr>
+        <tr><td>武器切換</td><td><span class="key">1–5</span></td><td>切換五把資料表武器，用於白盒造型與數值驗收。</td></tr>
+        <tr><td>測試快捷鍵</td><td><span class="key">F9</span>／<span class="key">K</span></td><td><strong>僅測試用：</strong>F9 增加 2000 魂屑並補滿因子；K 令角色死亡以測試掉魂。</td></tr>
+      </tbody></table>
+    </section>
+
+    <section id="combat">
+      <h2>戰鬥要點</h2>
+      <div class="grid">
+        <article class="card"><h3>精力與架勢</h3><p>攻擊、格擋與衝刺會消耗精力。重擊能更有效打擊敵方架勢；架勢歸零後趁其跪地接近，使用輕擊或處決鍵予以終結。</p></article>
+        <article class="card"><h3>因子</h3><p>近戰命中、極限閃避、完美彈反與處決能補充因子。滿 100 後，使用 <span class="key">V</span> 發動因子解放。</p></article>
+        <article class="card"><h3>死亡與殘響血核</h3><p>死亡時未使用的魂屑凝結為殘響血核；回到現場按 <span class="key">E</span> 回收。再次死亡前未回收則會失去前次掉落。</p></article>
+        <article class="card"><h3>裂縫界碑</h3><p>界碑是休整與重生基準。互動可補充血瓶、重置常規敵人，並提供原型選單入口。</p></article>
+      </div>
+    </section>
+
+    <section id="weapons">
+      <h2>可測試兵器</h2>
+      <p class="lead">以下五把武器已建立資料表與白盒外觀。陣營、數值與狀態累積仍屬原型調校內容。</p>
+      <div class="grid">
+        <article class="card"><span class="tag implemented">西方偽神</span><h3>誓約聖銀劍</h3><p>攻守均衡的長劍基準武器。</p></article>
+        <article class="card"><span class="tag implemented">西方偽神</span><h3>蝕骨聖槍</h3><p>偏重距離與穿刺的長槍原型。</p></article>
+        <article class="card"><span class="tag implemented">西方偽神</span><h3>偽神喚靈聖印</h3><p>以因子共鳴為取向的聖印原型。</p></article>
+        <article class="card"><span class="tag implemented">東方深淵</span><h3>血獄太刀</h3><p>高侵略、可累積出血的戰刀原型。</p></article>
+        <article class="card"><span class="tag implemented">東方深淵</span><h3>十八層鎮嶽戟</h3><p>高物理與架勢傷害的重型兵器原型。</p></article>
+      </div>
+    </section>
+
+    <section id="enemies">
+      <h2>已配置敵人</h2>
+      <table><thead><tr><th>敵人</th><th>定位</th><th>驗收重點</th></tr></thead><tbody>
+        <tr><td>鐵壁巡衛</td><td>持盾兵</td><td>確認自主舉盾、攻擊預警與重擊破盾。</td></tr>
+        <tr><td>蝕血浪人</td><td>白刃精英</td><td>確認進攻節奏、彈反時機與架勢崩潰。</td></tr>
+        <tr><td>偽神敕令衛士</td><td>神性目標原型</td><td>確認 A2 敕令兵解反噬與神性目標提示。</td></tr>
+      </tbody></table>
+    </section>
+
+    <section id="updates">
+      <h2>更新紀錄與已知狀態</h2>
+      <div class="timeline">
+        <article class="update"><span class="tag implemented">新增</span><h3>2026-11-29 · 遊戲指南 v0.1.0</h3><p>建立本頁，收錄 Phase 0+ 目前可測試的操作、戰鬥閉環、武器、敵人與驗收範圍。</p></article>
+        <article class="update"><span class="tag implemented">新增</span><h3>2026-11-29 · 白盒人形偶與動態姿態</h3><p>玩家與敵人採用暫代白盒人形偶；舉盾、攻擊預警、破防與死亡都有對應姿態，並支援武器／盾牌動態造型。</p></article>
+        <article class="update"><span class="tag testing">已知狀態</span><h3>尚待 PIE 實機驗收</h3><p>目前沒有已確認的遊戲 Bug；白盒人形偶、中文 UI、武器切換、AI 姿態與全戰鬥閉環需在 Unreal Editor 的 PIE 中驗收後，才會標示為正式通過。</p></article>
+        <article class="update"><span class="tag planned">後續</span><h3>Phase 1 垂直切片</h3><p><code>L_VS_PrologueToCrypt</code> 的灰盒關卡、小型 BOSS 與效能驗收尚未開始；完成後將新增對應區域與敵人指南。</p></article>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">維護規則：每次已驗收的功能、新增內容或確認修正的 Bug，都要同步更新本頁「更新紀錄」與相關段落；未驗收項目以「待驗收」或「後續」標示，不宣稱可用。</div></footer>
+</body>
+</html>
